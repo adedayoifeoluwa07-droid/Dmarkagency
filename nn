@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMark Agency - E-Commerce Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a90e2, #50e3c2);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        #hero {
+            background: url('https://source.unsplash.com/random/1920x1080/?ecommerce') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px; /* For fixed header */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            background: #50e3c2;
+            color: #333;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background: #4a90e2;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #4a90e2;
+        }
+
+        #about p {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-10px);
+        }
+
+        .service img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+        }
+
+        .service h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #50e3c2;
+        }
+
+        #portfolio .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project img {
+            width: 100%;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .project:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 144, 226, 0.8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay h3 {
+            font-size: 24px;
+        }
+
+        #testimonials .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .review p {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .review cite {
+            font-weight: 600;
+            color: #4a90e2;
+        }
+
+        #contact {
+            text-align: center;
+            background: linear-gradient(135deg, #4a90e2, #50e3c2);
+            color: white;
+        }
+
+        #contact .cta-buttons {
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #4a90e2;
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .menu-toggle {
+                display: block;
+                cursor: pointer;
+                font-size: 24px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">DMark Agency</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Welcome to DMark Agency</h1>
+            <p>Your Expert Partner in E-Commerce, Website Development, Email Marketing, SEO, and Strategic Marketing Plans</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/19123101730" class="btn">Chat on WhatsApp</a>
+                <a href="https://www.tiktok.com/@dmark_agency?" class="btn">Follow on TikTok</a>
+                <a href="https://www.fiverr.com/s/DB3QkWA" class="btn">Hire on Fiverr</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>DMark Agency is a full-service digital marketing firm specializing in e-commerce solutions. With expertise in website development, email marketing, SEO optimization, and comprehensive marketing strategies, we help businesses thrive online.</p>
+        <img src="https://source.unsplash.com/random/800x400/?team" alt="Our Team" style="width: 100%; max-width: 800px; display: block; margin: 0 auto; border-radius: 10px;">
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service">
+                <img src="https://source.unsplash.com/random/100x100/?website" alt="Website Development">
+                <h3>Website Development</h3>
+                <p>Custom-built websites tailored to your e-commerce needs, ensuring seamless user experiences.</p>
+            </div>
+            <div class="service">
+                <img src="https://source.unsplash.com/random/100x100/?email" alt="Email Marketing">
+                <h3>Email Marketing</h3>
+                <p>Engaging email campaigns that drive conversions and build customer loyalty.</p>
+            </div>
+            <div class="service">
+                <img src="https://source.unsplash.com/random/100x100/?seo" alt="SEO Expert">
+                <h3>SEO Optimization</h3>
+                <p>Proven strategies to boost your search engine rankings and organic traffic.</p>
+            </div>
+            <div class="service">
+                <img src="https://source.unsplash.com/random/100x100/?marketing" alt="Marketing Plans">
+                <h3>Marketing Plans</h3>
+                <p>Customized marketing strategies to grow your business and achieve your goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Our Portfolio</h2>
+        <div class="projects-grid">
+            <div class="project">
+                <img src="https://source.unsplash.com/random/400x300/?ecommerce-site" alt="Project 1">
+                <div class="project-overlay">
+                    <h3>E-Commerce Store Redesign</h3>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://source.unsplash.com/random/400x300/?seo-campaign" alt="Project 2">
+                <div class="project-overlay">
+                    <h3>SEO Campaign for Fashion Brand</h3>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://source.unsplash.com/random/400x300/?email-newsletter" alt="Project 3">
+                <div class="project-overlay">
+                    <h3>Email Marketing Automation</h3>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://source.unsplash.com/random/400x300/?marketing-strategy" alt="Project 4">
+                <div class="project-overlay">
+                    <h3>Comprehensive Marketing Plan</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>Client Reviews</h2>
+        <div class="reviews-grid">
+            <div class="review">
+                <p>"DMark Agency transformed our online store with their expert website development. Sales have doubled!"</p>
+                <cite>- John Doe, CEO of FashionHub</cite>
+            </div>
+            <div class="review">
+                <p>"Their SEO strategies put us on the first page of Google. Highly recommend!"</p>
+                <cite>- Jane Smith, Marketing Director at TechGadgets</cite>
+            </div>
+            <div class="review">
+                <p>"Email campaigns from DMark are engaging and effective. We've seen a 40% increase in open rates."</p>
+                <cite>- Alex Johnson, Owner of BeautyEssentials</cite>
+            </div>
+            <div class="review">
+                <p>"The marketing plan they created was spot on. It guided our growth perfectly."</p>
+                <cite>- Emily Davis, Founder of HomeDecorPro</cite>
+            </div>
+            <div class="review">
+                <p>"Professional, timely, and results-driven. DMark is our go-to agency."</p>
+                <cite>- Michael Brown, E-Commerce Manager at SportsGear</cite>
+            </div>
+            <div class="review">
+                <p>"Incredible support and expertise in all areas of digital marketing."</p>
+                <cite>- Sarah Wilson, Entrepreneur at FoodDelight</cite>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <p>Email: <a href="mailto:dmarkagency60@gmail.com" style="color: white;">dmarkagency60@gmail.com</a></p>
+        <p>WhatsApp: +1 912 310 1730</p>
+        <div class="cta-buttons">
+            <a href="https://wa.me/19123101730" class="btn">Chat on WhatsApp</a>
+            <a href="https://www.tiktok.com/@dmark_agency?" class="btn">Follow on TikTok</a>
+            <a href="https://www.fiverr.com/s/DB3QkWA" class="btn">Hire on Fiverr</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 DMark Agency. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
